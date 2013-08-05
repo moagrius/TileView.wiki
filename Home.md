@@ -1,4 +1,6 @@
 The TileView widget is a subclass of ViewGroup that provides a mechanism to asynchronously display tile-based images, with additional functionality for 2D dragging, flinging, pinch or double-tap to zoom, adding overlaying Views (markers), built-in Hot Spot support, dynamic path drawing, multiple levels of detail, and support for any relative positioning or coordinate system.
+
+The minimum implementation requires that setSize be called, and at least one detail level (tile set) is registered.
  
 <pre>TileView tileView = new TileView(this);
 tileView.setSize(3000,5000);
