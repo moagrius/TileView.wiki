@@ -7,7 +7,7 @@ tileView.addDetailLevel(1.0f, "path/to/tiles/%col%-%row%.jpg");</pre>
 A more advanced implementation might look like:
 
 <pre>TileView tileView = new TileView(this);
-tileView.addTileViewEventListener(someMapEventListener);
+tileView.addTileViewEventListener(someTileViewEventListener);
 tileView.defineRelativeBounds(42.379676, -71.094919, 42.346550, -71.040280);
 tileView.addZoomLevel(1.000f, "tiles/boston-1000-%col%_%row%.jpg", 256, 256);
 tileView.addZoomLevel(0.500f, "tiles/boston-500-%col%_%row%.jpg", 256, 256);
