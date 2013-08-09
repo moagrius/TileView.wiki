@@ -5,3 +5,5 @@ Callouts exist on the z-layer above Markers, and are at the highest z-level of a
 Callouts are destroyed whenever a touch event fires on the TileView.  Note that a Callout View might consume a touch event (e.g., a View.OnClickListener) and therefore not be dismissed.
 
 Callouts do not have a mechanism equivalent to TileView.addMarkerEventListener, as touch events on the Callout should either be consumed, or destroy the Callout.
+
+See also [Anchors](https://github.com/moagrius/TileView/wiki/Anchors)
