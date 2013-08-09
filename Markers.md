@@ -25,3 +25,5 @@ tileView.addMarkerEventListener(new MarkerEventListener(){
     Log.d("Marker Event", "marker tag = " + view.getTag() );
   }
 });</pre>
+
+See also [Anchors](https://github.com/moagrius/TileView/wiki/Anchors)
