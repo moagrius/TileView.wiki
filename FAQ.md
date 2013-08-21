@@ -3,6 +3,10 @@
   <dd>You don't.  Since at least 2 method calls are required to have an actionable widget, inflating from XML didn't seem like it was mission-critical.  If you'd like to fork a patch, I'd be happy to merge.</dd>
   <dt>I'm using large Paths and am getting crashes or ANRs</dt>
   <dd>The built-in path drawing mechanism uses Canvas.drawPath, which is notably inefficient.  Each path is tested with .quickReject before it's drawn, but that's about it.  Canvas.drawLines is much more efficient, but looks poor with Paint more complex than a single pixel.  If you need larger paths, consider writing your own implementation (with Canvas.drawLines, or a custom bitmap), and adding it to the View tree of the TileView.  You can listen for scale changes and react appropriate in whatever fashion makes the most sense for you implementation.</dd>
+  <dt>Tiles aren't being rendered</dt>
+  <dd>This is probably due to a caught out-of-memory exception...  the notorious "bitmap exceeds vm budget".  These are caught (and discarded) in the default implementation but you're free free to provide your own.  In general, it's very unlikely you'll have a tile missing if you've got a well-considered setup.  The widget only displays the tiles that are visible.  If you're missing some, make sure you're using enough tile sets: a tile set that scales down a lot will need to render lots of small tiles, but each will take up as much memory as it would at full size.  If you're seeing lots of small tiles, then you should probably add another tile set at half the size.  You can also  try smaller individual tiles (256 is default, but any size is supported - try 128).
+  <dt>When the device sleeps, I get a crash or ANR when waking.</dt>
+  <dd>Make sure your call `TileView.clear()` in your Activity's `onPause` method, and `TileView.resume()` in the Activity's `onResume`.</dd>
 </dl>
 
 TODO:
