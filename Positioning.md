@@ -10,7 +10,8 @@ In some cases, a method might accept an array of doubles (or, more commonly, a L
 ### Pixel coordinates
 
 The following example is using pixel coordinates:
-<pre>
+
+```java
 	TileView tileView;
 
 	@Override
@@ -38,13 +39,13 @@ The following example is using pixel coordinates:
 		// Put the marker at the position 6765, 4238 on the map
 		tileView.addMarker(markerA, 6765, 4238, -0.5f, -1.0f);
 	}
-</pre>
+```
 
 ### Geo-location coordinates
 
 The following example is using pixel coordinates. First you have to define the coordinate of the top left pixel of your map and the coordinate of the bottom right pixel of your map (you can use Google Map for example, with a right click, "More information on this point" you will have the coordinates of the point).
 
-<pre>
+```java
 	TileView tileView;
 
 	@Override
@@ -72,4 +73,4 @@ The following example is using pixel coordinates. First you have to define the c
 		// Put the marker at the position 6765, 4238 on the map
 		tileView.addMarker(markerA, 43.951208, 4.806939, -0.5f, -1.0f);
 	}
-</pre>
+```
