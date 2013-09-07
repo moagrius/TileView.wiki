@@ -7,6 +7,8 @@
   <dd>This is probably due to a caught out-of-memory exception...  the notorious "bitmap exceeds vm budget".  These are caught (and discarded) in the default implementation but you're free free to provide your own.  In general, it's very unlikely you'll have a tile missing if you've got a well-considered setup.  The widget only displays the tiles that are visible.  If you're missing some, make sure you're using enough tile sets: a tile set that scales down a lot will need to render lots of small tiles, but each will take up as much memory as it would at full size.  If you're seeing lots of small tiles, then you should probably add another tile set at half the size.  You can also  try smaller individual tiles (256 is default, but any size is supported - try 128).
   <dt>When the device sleeps, I get a crash or ANR when waking.</dt>
   <dd>Make sure your call `TileView.clear()` in your Activity's `onPause` method, and `TileView.resume()` in the Activity's `onResume`.</dd>
+  <dt>When I use slideToAndCenter or moveToAndCenter, it doesn't center...</dt>
+  <dd>Both the centering methods use the dimensions of the View to figure out where center should be.  This is not available during onCreate (or similar methods); height and width will be returned as 0, so no offset will be applied.  This is not a TileView limitation, it how the Android framework layout mechanism is ordered.  For most devices, you can just .post() a Runnable in onCreate to do what you want - (again, in *most* devices) this Runnable won't run() until layout's done.  For devices that don't respect this, AFAIK there's no "clean" way to get around it - you can count layout passes and compare it getChildCount in onLayout, but that's clunky at best.</dd>
 </dl>
 
 TODO:
