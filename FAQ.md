@@ -9,6 +9,28 @@
   <dd>Make sure your call `TileView.clear()` in your Activity's `onPause` method, and `TileView.resume()` in the Activity's `onResume`.</dd>
   <dt>When I use slideToAndCenter or moveToAndCenter, it doesn't center...</dt>
   <dd>Both the centering methods use the dimensions of the View to figure out where center should be.  This is not available during onCreate (or similar methods); height and width will be returned as 0, so no offset will be applied.  This is not a TileView limitation, it how the Android framework layout mechanism is ordered.  For most devices, you can just .post() a Runnable in onCreate to do what you want - (again, in *most* devices) this Runnable won't run() until layout's done.  For devices that don't respect this, AFAIK there's no "clean" way to get around it - you can count layout passes and compare it getChildCount in onLayout, but that's clunky at best.</dd>
+  <dt>How do I maintain the center point while setting scale?</dt>
+  <dd><pre>
+public void setScaleAndMaintainCenter( double scale ) {
+
+	int centerOffsetX = (int) ( tileView.getWidth() * 0.5f );
+	int centerOffsetY = (int) ( tileView.getHeight() * 0.5f );
+
+	Point scroll = new Point( tileView.getScrollX(), tileView.getScrollY() );
+	scroll.offset( centerOffsetX, centerOffsetY );
+
+	double deltaScale = scale / tileView.getScale();
+
+	int x = (int) ( scroll.x * deltaScale ) - centerOffsetX;
+	int y = (int) ( scroll.y * deltaScale ) - centerOffsetY;
+	scroll.set( x, y );
+
+	tileView.setScale( scale );
+	tileView.scrollToPoint( scroll );
+
+}
+</pre>
+</dd>
 </dl>
 
 TODO:
