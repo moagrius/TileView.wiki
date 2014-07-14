@@ -1,6 +1,13 @@
 # Edited 07/14/14
+
+***
+
 *This wiki page is a little dated and was written by another user (not the plugin author).
-The lib (.jar) is recommended over downloading the source, and is always available at https://github.com/moagrius/TileView/releases/latest.  The [TileViewDemo project](https://github.com/moagrius/TileViewDemo) is probably a good place to see basic setup and operation.  I'll leave this page up for reference.*
+The lib (.jar) is recommended over downloading the source, and is always available at https://github.com/moagrius/TileView/releases/latest.  I (the plugin author) have updated these instructions to reflect that, but have otherwise left this page as it was originally written.*
+
+The [TileViewDemo project](https://github.com/moagrius/TileViewDemo) is probably a good place to see basic setup and operation.  I'll leave this page up for reference.
+
+***
 
 Following the steps to follow to create a new project.
 
