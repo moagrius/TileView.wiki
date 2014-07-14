@@ -1,3 +1,7 @@
+# Edited 07/14/14
+*This wiki page is a little dated and was written by another user (not the plugin author).
+The lib (.jar) is recommended over downloading the source, and is always available at https://github.com/moagrius/TileView/releases/latest.  The [TileViewDemo project](https://github.com/moagrius/TileViewDemo) is probably a good place to see basic setup and operation.  I'll leave this page up for reference.*
+
 Following the steps to follow to create a new project.
 
 # Setup the project
@@ -20,14 +24,9 @@ To add the library [Jake Wharton's DiskLruCache] (https://github.com/JakeWharton
 * Download the jar [Here](https://oss.sonatype.org/content/repositories/releases/com/jakewharton/disklrucache/1.3.1/disklrucache-1.3.1.jar)
 * Then add the downloaded file to the folder "libs" of your project
 
-## Add the TitleView code
-
-* Download the current project and put the src files in your src folder
-* Then in Eclipse, refresh your project
-
-You'll have the following:
-
-![Full Project](http://tristan.salaun.free.fr/github/003_add_src.jpg)
+## Add the TileView lib
+* Download the jar [Here](https://github.com/moagrius/TileView/releases/latest)
+* Then add the downloaded file to the folder "libs" of your project
 
 # Generate the pictures
 ## Install Image Magick
@@ -36,7 +35,7 @@ Image Magick is a tool that will allow us to generate all the needed pictures (a
 * Go to the [Image Magick web site] (http://www.imagemagick.org/) and install it.
 
 ## Generate the tiles
-For this exemple we will use a big world map.
+For this example we will use a big world map.
 * Go to [here] (http://panda-blog.org.uk/world-map/)
 * Download the big map :-D
 
