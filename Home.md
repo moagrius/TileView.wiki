@@ -2,7 +2,8 @@ The TileView widget is a subclass of ViewGroup that provides a mechanism to asyn
 
 A minimal implementation might look like this:
   
-  TileView tileView = new TileView( this );
-  tileView.setSize( 2000, 3000 );  // the original size of the untiled image
-  tileView.addDetailLevel( 1f, "tile-%d-%d.png");
- 
+```
+TileView tileView = new TileView( this );
+tileView.setSize( 2000, 3000 );  // the original size of the untiled image
+tileView.addDetailLevel( 1f, "tile-%d-%d.png");
+```
