@@ -1,8 +1,6 @@
-# Performance hints
-
 Here we list some good practices to get the best experience with TileView.
 
-## BitmapProvider implementation
+# BitmapProvider implementation
 
 When you implement your own BitmapProvider, beware that the way tiles are effectively stored in memory may have an impact on performance.
 For example, if you use `BitmapFactory.decodeStream` method, you can specify different `Bitmap` configurations. The implementation of is :
