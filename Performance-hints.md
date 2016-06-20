@@ -3,7 +3,7 @@ Here we list some good practices to get the best experience with TileView.
 # BitmapProvider implementation
 
 When you implement your own BitmapProvider, beware that the way tiles are effectively stored in memory may have an impact on performance.
-For example, if you use `BitmapFactory.decodeStream` method, you can specify different `Bitmap` configurations. The implementation of is :
+For example, if you use `BitmapFactory.decodeStream` method, you can specify different `Bitmap` configurations. The `BitmapProviderAssets` implementation is :
 
 ```
 public class BitmapProviderAssets implements BitmapProvider {
@@ -39,7 +39,7 @@ public class BitmapProviderAssets implements BitmapProvider {
 }
 ```
 
-Here, the `Bitmap` configuration is RGB_565. If you don't specify any option, the `Bitmap` configuration will be ARGB_8888 which requires twice the memory needed with RGB_565. See the [official documentation](https://developer.android.com/reference/android/graphics/Bitmap.Config.html) for more details. On some devices, using ARGB_8888 may cause stutters during a fling.
+Here, the `Bitmap` configuration is RGB_565. If you don't specify any option, the `Bitmap` configuration will be ARGB_8888 by default, which requires twice the memory needed with RGB_565. See the [official documentation](https://developer.android.com/reference/android/graphics/Bitmap.Config.html) for more details. On some devices, using ARGB_8888 may cause stutters during a fling.
 <p>
 You may not see a loss in image quality with RGB_565. In that case, there is no reason not using it.
 </p>
