@@ -4,3 +4,5 @@
 1.  Plugin architecture.  Opt-in for markers, paths, hotspots, etc.
 1.  Allow reuse of Bitmap instances.
 1.  Allow null Bitmaps (or bitmaps not found); accommodate previous tile sets (consider null as fully opaque, or fully transparent).
+1.  DetailLevel or Manager should _only_ return start/end column/row - TileView should figure out what tiles are "active" from that.
+1.  Implemented a limited cache of Tiles; when retired, a Tile should be light (no bitmap); the cache should be FIFO and capped to a reasonable (configurable?) number, so that multi-million pixel stacks won't impose massive caches.
