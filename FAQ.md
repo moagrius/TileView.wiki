@@ -10,6 +10,21 @@
   <dt>How do I maintain the center point while setting scale?</dt>
   <dd>This is now available in the convenience method <a href="http://moagrius.github.io/TileView/com/qozix/layouts/ZoomPanLayout.html#setScaleFromCenter(double)">TileView.setScaleFromCenter</a>
   <dt>How do I get relative coordinates (e.g., latitude and longitude) from a pixel value like a touch event?</dt>
-  <dd>TileView now provides convenience methods to reverse translation on the CoordinateTranslater object: public double translateAbsoluteToRelativeXY( int x/y ) and `public double translateAndScaleAbsoluteToRelativeX/Y( int x/y, float scale ).  Touch events are relative to the edge of the screen, so remember to add getScrollX/Y to the x or y parameter, e.g., <pre>double longitude = tileView.getCoordinateTranslater().translateAndScaleAbsoluteToRelativeX( tileView.getScrollX() + event.getX(), tileView.getScale() );</pre></dd>
+  <dd>TileView now provides convenience methods to reverse translation on the CoordinateTranslater object: 
+
+<pre>
+public double translateAbsoluteToRelativeX( int x );
+public double translateAbsoluteToRelativeY( int y );
+public double translateAndScaleAbsoluteToRelativeX( int x, float scale );
+public double translateAndScaleAbsoluteToRelativeY( int y, float scale );
+</pre>
+
+Touch events are relative to the edge of the screen, so remember to add getScrollX/Y to the x or y parameter, e.g., 
+
+<pre>
+double longitude = tileView.getCoordinateTranslater().translateAndScaleAbsoluteToRelativeX( tileView.getScrollX() + event.getX(), tileView.getScale() );
+</pre>
+
+</dd>
 </dd>
 </dl>
