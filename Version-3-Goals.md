@@ -1,5 +1,5 @@
 1.  Simplify.
-1.  De-couple.  TileView itself should be a single View; ZoomPanLayout should be super for several subclasses, including MutliAxisScrollView and TileViewStack.
+1.  De-couple.  TileView itself should be a single View; ZoomPanLayout should be super for several subclasses, including MultiAxisScrollView and TileViewStack.
 1.  Tests.
 1.  Tile instances should manage their own threading and state.
 1.  Plugin architecture.  Opt-in for markers, paths, hotspots, etc.
