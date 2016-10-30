@@ -7,4 +7,4 @@
 1.  Allow null Bitmaps (or bitmaps not found); accommodate previous tile sets (consider null as fully opaque, or fully transparent).
 1.  DetailLevel or Manager should _only_ return start/end column/row - TileView should figure out what tiles are "active" from that.
 1.  Implemented a limited cache of Tiles; when retired, a Tile should be light (no bitmap); the cache should be FIFO and capped to a reasonable (configurable?) number, so that multi-million pixel stacks won't impose massive caches.
-1.  More framework-centric api - e.g., `addMarker(R.layout.whatever` and android attributes for things like anchorX and anchorY.
+1.  More framework-centric api - e.g., `addMarker(R.layout.whatever)` and android attributes for things like anchorX and anchorY.
